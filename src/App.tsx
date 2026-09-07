@@ -23,10 +23,8 @@ const Loading = () => (
 );
 
 const App = () => {
-  const [isOpening, setIsOpening] = useState(true);
-  const finishOpening = useCallback(() => setIsOpening(false), []);
-
-  if (isOpening) return <OpeningAnimation onComplete={finishOpening} />;
+  const [showIntro, setShowIntro] = useState(true);
+  const closeIntro = useCallback(() => setShowIntro(false), []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -46,6 +44,7 @@ const App = () => {
             </Routes>
           </Suspense>
         </BrowserRouter>
+        {showIntro && <OpeningAnimation onComplete={closeIntro} />}
       </TooltipProvider>
     </QueryClientProvider>
   );

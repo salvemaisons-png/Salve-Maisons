@@ -4,28 +4,36 @@ type OpeningAnimationProps = {
   onComplete: () => void;
 };
 
+const letters = ["S", "A", "L", "V", "E"];
+
 const OpeningAnimation = ({ onComplete }: OpeningAnimationProps) => {
   useEffect(() => {
-    const timer = window.setTimeout(onComplete, 2500);
-    return () => window.clearTimeout(timer);
+    const timeout = window.setTimeout(onComplete, 3200);
+    return () => window.clearTimeout(timeout);
   }, [onComplete]);
 
   return (
-    <div className="opening-animation" aria-label="Loading Salve Maison">
-      <div className="opening-animation__glow" />
-      <div className="opening-animation__book" aria-hidden="true">
-        <span className="opening-animation__spine" />
-        <span className="opening-animation__page opening-animation__page--one">S</span>
-        <span className="opening-animation__page opening-animation__page--two">A</span>
-        <span className="opening-animation__page opening-animation__page--three">L</span>
-        <span className="opening-animation__page opening-animation__page--four">V</span>
-        <span className="opening-animation__page opening-animation__page--five">E</span>
+    <section className="book-intro" aria-label="Salve Maison introduction">
+      <div className="book-intro__halo" aria-hidden="true" />
+      <div className="book-intro__scene" aria-hidden="true">
+        <div className="book-intro__cover book-intro__cover--left" />
+        <div className="book-intro__spine" />
+        <div className="book-intro__leaves" />
+        {letters.map((letter, index) => (
+          <div key={letter} className="book-intro__leaf" style={{ animationDelay: `${index * 0.28}s` }}>
+            <span>{letter}</span>
+          </div>
+        ))}
+        <div className="book-intro__cover book-intro__cover--right" />
       </div>
-      <div className="opening-animation__wordmark">
-        <p className="opening-animation__name">Salve Maison</p>
-        <p className="opening-animation__tagline">Luxury Mobile Spa & Wellness</p>
+      <div className="book-intro__brand">
+        <p>Salve Maison</p>
+        <span>Luxury Mobile Spa & Wellness</span>
       </div>
-    </div>
+      <button type="button" className="book-intro__skip" onClick={onComplete}>
+        Skip intro
+      </button>
+    </section>
   );
 };
 
