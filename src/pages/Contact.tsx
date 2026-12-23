@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -43,6 +43,7 @@ const Contact = () => {
   const [location, setLocation] = useState(draft.location ?? "");
   const [notes, setNotes] = useState(draft.notes ?? "");
   const [submitting, setSubmitting] = useState(false);
+  const submissionLock = useRef(false);
   const [bookingError, setBookingError] = useState("");
   const [bookingSaved, setBookingSaved] = useState(draft.bookingSaved ?? false);
   const [bookingId, setBookingId] = useState(draft.bookingId ?? "");
@@ -89,9 +90,10 @@ const Contact = () => {
 
   const submitBookingRequest = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submissionLock.current || bookingSaved) return;
+    submissionLock.current = true;
     setSubmitting(true);
     setBookingError("");
-    setBookingSaved(false);
     try {
       const response = await fetch("/api/bookings", {
         method: "POST",
@@ -119,6 +121,7 @@ const Contact = () => {
     } catch (error) {
       setBookingError(error instanceof Error ? error.message : "Could not save your booking request.");
     } finally {
+      submissionLock.current = false;
       setSubmitting(false);
     }
   };
@@ -237,7 +240,7 @@ const Contact = () => {
                   className="w-full  border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
-              <button type="submit" disabled={submitting} className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:opacity-90 transition disabled:cursor-wait disabled:opacity-60">{submitting ? "Saving request…" : "Save booking request"}</button>
+              <button type="submit" disabled={submitting || bookingSaved} className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:opacity-90 transition disabled:cursor-not-allowed disabled:opacity-60">{submitting ? "Saving request…" : bookingSaved ? "Booking request saved" : "Save booking request"}</button>
               {bookingError && <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">{bookingError}</p>}
               {bookingSaved && <div role="status" className="space-y-3 rounded-lg bg-secondary/40 p-4"><p className="text-sm font-medium">{payableAmount !== null ? startingPayment ? "Booking saved. Opening secure payment…" : paymentError ? "Booking saved, but checkout could not open." : "Booking saved. Continue to secure payment." : "The team will contact you to confirm your quote before payment."}</p>{payableAmount !== null && (paymentError || !startingPayment) && <button type="button" disabled={startingPayment} onClick={() => startPayment(bookingId)} className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2.5 text-xs text-primary-foreground disabled:opacity-60">{startingPayment ? "Opening secure checkout…" : paymentError ? "Retry payment" : `Pay ${new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(payableAmount)}`}</button>}{paymentError && <p role="alert" className="text-sm text-destructive">{paymentError}</p>}</div>}
               <p className="text-xs text-muted-foreground">Payments are confirmed only after Bachs securely verifies the transaction.</p>

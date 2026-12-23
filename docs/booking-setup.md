@@ -5,7 +5,7 @@ The Supabase project is client-owned and is hosted in the Europe region. Keep ow
 ## Database foundation
 
 1. In the Supabase project, open **SQL Editor** and run the files in `supabase/migrations` in timestamp order.
-2. The migrations create private booking and admin credential tables, then add support for listed prices that need confirmation. Row-level security is enabled and browser roles have no table access. Do not weaken these rules; access goes through trusted server-side Vercel Functions.
+2. The migrations create private booking and admin credential tables, add support for listed prices that need confirmation, and prevent submitted customer, service, price, and appointment details from being edited. Payment references and booking workflow status remain updateable. Row-level security is enabled and browser roles have no table access. Do not weaken these rules; access goes through trusted server-side Vercel Functions.
 
 ## Environment variables
 
