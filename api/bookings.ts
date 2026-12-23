@@ -1,4 +1,4 @@
-import { packages, services } from "../src/data/services";
+import { packages, services } from "../src/data/services.js";
 
 type Request = {
   method?: string;

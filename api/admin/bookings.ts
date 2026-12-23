@@ -1,4 +1,4 @@
-import { isValidAdminSession, readAdminSession } from "../../server/adminAuth";
+import { isValidAdminSession, readAdminSession } from "../../server/adminAuth.js";
 type VercelRequest = {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
@@ -81,4 +81,3 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(502).json({ error: "Booking service is temporarily unavailable." });
   }
 }
-import { isValidAdminSession, readAdminSession } from "../../server/adminAuth";

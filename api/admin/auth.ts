@@ -1,4 +1,4 @@
-import { createAdminSession, hashPassword, isValidAdminSession, readAdminSession, verifyPassword } from "../../server/adminAuth";
+import { createAdminSession, hashPassword, isValidAdminSession, readAdminSession, verifyPassword } from "../../server/adminAuth.js";
 
 type VercelRequest = {
   method?: string;
