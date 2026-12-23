@@ -143,7 +143,7 @@ export const testimonials = [
 export const SALVE = {
   name: "Salve Maison",
   tagline: "Luxury Mobile Spa & Wellness",
-  location: "Lekki, Lagos State, Nigeria",
+  location: "No. 36 Rasak Eletu Way, Osapa London, Lekki, Lagos State, Nigeria",
   email: "salvemaisonspa@gmail.com",
   phoneDisplay: "0808 915 0333",
   whatsapp: "2348089150333",

@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
-import { categories, services, waLink } from "@/data/services";
+import { categories, services } from "@/data/services";
 
 const ServicesPage = () => {
   const [active, setActive] = useState<string>("All");
@@ -59,14 +60,12 @@ const ServicesPage = () => {
                   <span className="text-muted-foreground">{s.duration}</span>
                   <span className="font-semibold">{s.price}</span>
                 </div>
-                <a
-                  href={waLink(`Hello Salve Maison, I'd like to book the ${s.name}.`)}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/contact"
                   className="mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-primary text-primary px-5 py-2.5 text-xs uppercase tracking-[0.18em] hover:bg-primary hover:text-primary-foreground transition"
                 >
                   Book this
-                </a>
+                </Link>
               </motion.article>
             ))}
           </div>
